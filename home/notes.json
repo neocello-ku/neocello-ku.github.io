@@ -1,5 +1,118 @@
 [
  {
+  "id": "obscura",
+  "date": "2026-12-21",
+  "sourceDate": "2026-12-20",
+  "video": true,
+  "source": "https://x.com/jiege2288/status/2134600195836973215",
+  "repo": "https://github.com/h4ckf0r0day/obscura",
+  "related": [
+   "strix",
+   "google-ax",
+   "openai-dots"
+  ],
+  "en": {
+   "title": "Obscura: A Headless Browser for AI Agents That Runs Without Chrome",
+   "short": "Obscura",
+   "field": "AI agents",
+   "type": "X post",
+   "verdict": "Lightpanda built a light engine without Chromium first; the new part is one Apache-2.0 bundle. The memory savings hold up (about 1/8 in an independent test), but the 10x speed comes from the project's own test pages, and real sites loaded slower than in Chrome. Claims of unchanged Playwright code and bot-detection evasion are overstated.",
+   "summary": "A headless browser engine written in Rust, with V8 for JavaScript. It accepts Playwright and Puppeteer over CDP and AI agents over MCP. It first shipped in April 2026; this X post reintroduces it at v0.2.9 with about 42,000 GitHub stars.",
+   "facts": [
+    {
+     "claim": "Cloudflare Kitesurf's first prototype was a port of it",
+     "result": "Cloudflare's blog (2026-08-06) calls it the 'initial inspiration.' The team tried to port it to Workers, then built its own design.",
+     "v": "ok"
+    },
+    {
+     "claim": "About 30 MB of memory, under 1/10 of Chrome",
+     "result": "30 MB is the project's own number on test pages without rendering, and v0.2.8 dropped it from the README. Its own data gives 27 MB vs 190 MB (1/7); an independent test gives 132 MiB vs 1,038 MiB (1/7.9).",
+     "v": "no"
+    },
+    {
+     "claim": "Cold start under 50 ms",
+     "result": "Not in the README. An independent test measured 146 ms to the first page (Chrome: 340 ms).",
+     "v": "no"
+    },
+    {
+     "claim": "Static HTML 51 ms, JS page 84 ms (10x faster than Chrome)",
+     "result": "These match the README table, from the project's test pages. On its own 98 real pages, the median was 5.2 s, slower than Chrome's 2.1 s.",
+     "v": "cond"
+    },
+    {
+     "claim": "Thousands of isolated sessions on a small server",
+     "result": "No record measures thousands. The project's own test stops at 8 workers.",
+     "v": "no"
+    },
+    {
+     "claim": "Stealth: BoringSSL, random fingerprints, 3,520 tracker domains blocked",
+     "result": "In the README, but it needs the separate -stealth build. An independent detection test passed 2 of 5 sites (Chrome: 3).",
+     "v": "cond"
+    },
+    {
+     "claim": "No need to change Playwright or Puppeteer code",
+     "result": "CDP is there. In an independent test, it passed only 10 of 17 Playwright tests and 9 of 10 Puppeteer tests.",
+     "v": "no"
+    },
+    {
+     "claim": "Screenshots, PDF, Markdown, 57 MB Docker image, Apache 2.0",
+     "result": "All match the README. PDFs are images, so you cannot select the text.",
+     "v": "ok"
+    }
+   ]
+  },
+  "ko": {
+   "title": "Obscura: Chrome 없이 도는 에이전트용 헤드리스 브라우저",
+   "short": "Obscura",
+   "field": "AI 에이전트",
+   "type": "X 게시물",
+   "verdict": "Chromium 없는 가벼운 엔진은 Lightpanda가 먼저 했고, 새로운 쪽은 Apache-2.0 한 묶음입니다. 메모리 절감(독립 측정 약 1/8)은 맞지만, 속도 10배는 자체 시험 페이지 값이고 실제 사이트에서는 Chrome보다 느렸습니다. Playwright 코드를 그대로 쓴다는 말과 봇 탐지 회피는 과장입니다.",
+   "summary": "Rust와 V8로 만든 헤드리스 브라우저 엔진입니다. CDP로 Playwright·Puppeteer를, MCP로 AI 에이전트를 받습니다. 2026년 4월에 나왔고, 이 X 글은 별 4만 2천 개, v0.2.9 시점의 재소개입니다.",
+   "facts": [
+    {
+     "claim": "Cloudflare Kitesurf 첫 시제품이 이것을 옮긴 것",
+     "result": "Cloudflare 블로그(2026-08-06)는 '처음 영감'이라고 썼습니다. Workers로 옮기려다 자체 구조로 갔습니다.",
+     "v": "ok"
+    },
+    {
+     "claim": "메모리 약 30MB, Chrome의 1/10 미만",
+     "result": "30MB는 렌더링 없는 시험 페이지 자체 측정이고 v0.2.8에서 README에서 빠졌습니다. 자체 수치 27MB 대 190MB(1/7), 독립 측정 132MiB 대 1,038MiB(1/7.9)입니다.",
+     "v": "no"
+    },
+    {
+     "claim": "냉시작 50ms 이내",
+     "result": "README에 없습니다. 독립 측정은 첫 페이지까지 146ms(Chrome 340ms)였습니다.",
+     "v": "no"
+    },
+    {
+     "claim": "정적 HTML 51ms, JS 페이지 84ms (Chrome의 10배 빠름)",
+     "result": "README 표와 같은 자체 시험 페이지 값입니다. 자체 실제 페이지 98개 중앙값은 5.2초로 Chrome 2.1초보다 느렸습니다.",
+     "v": "cond"
+    },
+    {
+     "claim": "작은 서버에서 격리 세션 수천 개",
+     "result": "수천 개를 잰 기록이 없습니다. 자체 측정은 작업자 8개까지입니다.",
+     "v": "no"
+    },
+    {
+     "claim": "은신: BoringSSL, 지문 무작위화, 추적 도메인 3,520개 차단",
+     "result": "README에 있습니다. 별도 -stealth 빌드가 필요합니다. 독립 탐지 시험은 5곳 중 2곳 통과(Chrome 3곳)였습니다.",
+     "v": "cond"
+    },
+    {
+     "claim": "Playwright·Puppeteer 코드를 고칠 필요 없다",
+     "result": "CDP는 있습니다. 독립 시험에서 Playwright 17개 중 10개, Puppeteer 10개 중 9개만 통과했습니다.",
+     "v": "no"
+    },
+    {
+     "claim": "스크린샷·PDF·Markdown, Docker 57MB, Apache 2.0",
+     "result": "모두 README와 같습니다. PDF는 이미지라서 글자를 선택할 수 없습니다.",
+     "v": "ok"
+    }
+   ]
+  }
+ },
+ {
   "id": "onejev",
   "date": "2026-11-13",
   "sourceDate": "2026-10-17",
