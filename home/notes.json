@@ -1,5 +1,157 @@
 [
  {
+  "id": "grad-decision",
+  "date": "2026-12-25",
+  "sourceDate": "2026-12-21",
+  "video": true,
+  "source": "https://www.gradiated.com/library/train-your-own-decision-model/",
+  "repo": "https://github.com/Gradiated/grad",
+  "related": [
+   "jev-local",
+   "onejev"
+  ],
+  "en": {
+   "title": "grad: train a small head on a frozen decision model",
+   "short": "grad decision recipe",
+   "field": "Local inference",
+   "type": "Blog post",
+   "verdict": "The technique is old transfer learning, and the product and tool bundle are moderately new. Most of the \"beat Jev after one day\" result comes from the starting model KnowLine (training added 0.8 points), and the \"21% of OpenRouter requests\" figure has no source.",
+   "summary": "Gradiated introduced linden-1, a 31B decision model, and grad, an open-source training tool under MIT. The grad decision recipe freezes linden-1, trains a small head for each question and calibrates it with a temperature. Teams move from using someone else's decision model to adjusting one for their own questions.",
+   "facts": [
+    {
+     "claim": "Jev was the first decision model on OpenRouter, 13 weeks ago",
+     "result": "Jev came out on 15 September 2026, 97 days (about 13.9 weeks) before the post. We could not confirm \"first\".",
+     "v": "ok"
+    },
+    {
+     "claim": "Decision model requests are 21% of all OpenRouter requests",
+     "result": "The post gives no source. The public ranking page shows only shares inside the decision category.",
+     "v": "no"
+    },
+    {
+     "claim": "After one day of training, linden-1 beat Jev",
+     "result": "About 101 GPU-hours, self-measured 71.3 against 60.5 for Jev 1.14. The starting model already scored 70.50, so training added 0.8 points.",
+     "v": "cond"
+    },
+    {
+     "claim": "(Implied) Beating Jev is hard",
+     "result": "On the independent board (21 December), 66 of 406 entries are above Jev 1.16. linden-1 is not on the board yet.",
+     "v": "cond"
+    },
+    {
+     "claim": "Zero output tokens",
+     "result": "It writes no text. But it reads short inputs twice for accuracy.",
+     "v": "ok"
+    },
+    {
+     "claim": "Example probabilities and confidence 0.162",
+     "result": "The probabilities add up to 1.000, and confidence is 1 − (entropy ÷ ln 3) = 0.1625.",
+     "v": "ok"
+    },
+    {
+     "claim": "Gemma vocabulary of 262,144 tokens",
+     "result": "The linden-1 config has vocab_size 262,144.",
+     "v": "ok"
+    },
+    {
+     "claim": "A head on a frozen base learns a correction",
+     "result": "The code uses a residual MLP per question, two start points and temperature calibration.",
+     "v": "ok"
+    },
+    {
+     "claim": "You can start with 500 labels",
+     "result": "The code has no minimum count check, and there is no supporting experiment.",
+     "v": "no"
+    },
+    {
+     "claim": "Very cheap",
+     "result": "$0.5 per million training tokens. 2,000 records and one question cost about $0.5 (our calculation).",
+     "v": "ok"
+    },
+    {
+     "claim": "Train on your own GPU and self-host the result",
+     "result": "Training needs an 80 GB class GPU, and grad deploy is Cloud only. Self-hosting needs your own code.",
+     "v": "cond"
+    },
+    {
+     "claim": "grad is barely one week old",
+     "result": "The repo was created on 26 November 2026, first release on 27 November: 25 days before the post.",
+     "v": "cond"
+    }
+   ]
+  },
+  "ko": {
+   "title": "grad: 고정한 결정 모델 위에 내 질문용 머리만 학습하기",
+   "short": "grad 결정 레시피",
+   "field": "로컬 추론",
+   "type": "블로그 글",
+   "verdict": "기법은 오래된 전이 학습이고 제품과 도구 묶음이 중간 정도로 새롭습니다. \"하루 학습으로 Jev를 이겼다\"의 대부분은 출발 모델 KnowLine의 몫이고(학습으로 +0.8점), \"OpenRouter 요청의 21%\"는 출처가 없습니다.",
+   "summary": "Gradiated가 31B 결정 모델 linden-1과 오픈소스 학습 도구 grad(MIT)를 소개했습니다. grad의 결정 레시피는 linden-1을 고정하고 질문마다 작은 머리만 학습한 뒤 온도로 보정합니다. 남이 만든 결정 모델을 쓰던 단계에서 내 질문에 맞게 고치는 단계로 넘어가는 흐름입니다.",
+   "facts": [
+    {
+     "claim": "Jev는 13주 전에 나온 OpenRouter 첫 결정 모델",
+     "result": "Jev 출시 2026-09-15에서 글까지 97일(약 13.9주)입니다. \"첫 번째\"는 확인하지 못했습니다.",
+     "v": "ok"
+    },
+    {
+     "claim": "결정 모델 요청이 OpenRouter 전체의 21%",
+     "result": "글에 출처가 없습니다. 공개 순위 페이지는 결정 모델 안의 점유율만 보여 줍니다.",
+     "v": "no"
+    },
+    {
+     "claim": "하루 학습으로 linden-1이 Jev를 이겼다",
+     "result": "약 101 GPU시간, 자체 측정 71.3 대 Jev 1.14 60.5입니다. 출발 모델이 이미 70.50이라 학습으로 오른 몫은 0.8점입니다.",
+     "v": "cond"
+    },
+    {
+     "claim": "(암시) Jev를 넘기는 어렵다",
+     "result": "독립 보드(12-21) 406개 중 Jev 1.16 위에 66개가 있습니다. linden-1은 아직 보드에 없습니다.",
+     "v": "cond"
+    },
+    {
+     "claim": "출력 토큰 0개",
+     "result": "글을 생성하지 않습니다. 다만 짧은 입력은 정확도를 위해 두 번 읽습니다.",
+     "v": "ok"
+    },
+    {
+     "claim": "예시 확률과 confidence 0.162",
+     "result": "확률 합 1.000, confidence는 1 − (엔트로피 ÷ ln 3) = 0.1625입니다.",
+     "v": "ok"
+    },
+    {
+     "claim": "Gemma 어휘 262,144토큰",
+     "result": "linden-1 config의 vocab_size가 262,144입니다.",
+     "v": "ok"
+    },
+    {
+     "claim": "고정 바탕 위 머리가 보정분을 배운다",
+     "result": "코드가 질문별 잔차 MLP, 시작점 두 가지, 온도 보정을 씁니다.",
+     "v": "ok"
+    },
+    {
+     "claim": "라벨 500개면 시작할 수 있다",
+     "result": "코드에 최소 개수 검사가 없고, 근거 실험도 없습니다.",
+     "v": "no"
+    },
+    {
+     "claim": "매우 싸다",
+     "result": "학습 토큰 100만 개당 $0.5입니다. 2,000건, 질문 1개면 약 $0.5입니다 (직접 계산).",
+     "v": "ok"
+    },
+    {
+     "claim": "내 GPU로 학습하고 받아서 직접 서빙 가능",
+     "result": "학습은 80GB급 GPU가 필요하고, grad deploy는 Cloud 전용입니다. 직접 서빙은 코드를 짜야 합니다.",
+     "v": "cond"
+    },
+    {
+     "claim": "grad는 나온 지 일주일 남짓",
+     "result": "레포 생성 2026-11-26, 첫 릴리스 11-27로 글 날짜까지 25일입니다.",
+     "v": "cond"
+    }
+   ]
+  }
+ },
+ {
   "id": "obscura",
   "date": "2026-12-21",
   "sourceDate": "2026-12-20",
